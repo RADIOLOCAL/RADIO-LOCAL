@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101a2b">
+<title>Ràdio Local — Veus de proximitat</title>
+<style>
+:root{--ink:#f2f5f8;--muted:#9baabd;--paper:#0a101b;--white:#131e2d;--navy:#080e18;--green:#b7f36b;--line:#29384b;--soft:#182536}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#1a2c3d 0%,#0a101b 48%);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:116px}
+header{background:linear-gradient(135deg,#0a1422,#14263a 72%,#1b3544);color:white;position:relative;overflow:hidden;padding:28px 20px 34px;border-bottom:1px solid #2a4052}
+header:before{content:"";position:absolute;width:330px;height:330px;border-radius:50%;background:#233b56;right:-110px;top:-180px}
+header:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;border:1px solid #52647a;right:60px;top:50px;opacity:.5}
+.top,.hero{max-width:980px;margin:auto;position:relative;z-index:1}.top{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:#b9c5d4}
+.brand{font-weight:850;color:white;letter-spacing:2px}.pill{border:1px solid #536278;border-radius:30px;padding:7px 11px;letter-spacing:.5px}
+.hero{padding-top:35px}.eyebrow{color:var(--green);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(38px,7vw,68px);line-height:.98;letter-spacing:-3px;margin:12px 0 14px;max-width:650px}.hero p{color:#c3ceda;max-width:530px;line-height:1.55;margin:0;font-size:16px}
+.stats{display:flex;gap:24px;margin-top:27px}.stat strong{font-size:23px;display:block;color:var(--green)}.stat span{font-size:11px;color:#bdc8d6}
+main{max-width:980px;margin:auto;padding:25px 16px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:14px;margin:8px 0 16px}.section-head h2{font-size:25px;letter-spacing:-.7px;margin:0}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.provinces{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:18px 0 16px}
+.prov{border:1px solid var(--line);border-radius:15px;background:#121e2d;padding:13px 10px;text-align:left;color:var(--ink);font-weight:750;cursor:pointer;transition:.15s}
+.prov span{display:block;color:var(--muted);font-size:11px;font-weight:500;margin-top:4px}.prov.active{background:#b7f36b;color:#142017;border-color:#b7f36b}.prov.active span{color:#3f5734}
+.tools{display:flex;gap:9px;margin-bottom:15px}.search{flex:1;min-width:0;border:1px solid var(--line);border-radius:13px;padding:13px 15px;background:#121e2d;color:#f2f5f8;font-size:15px;outline:none}.search:focus{border-color:#b7f36b}.search::placeholder{color:#8291a5}
+.count{align-self:center;color:var(--muted);font-size:12px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.station{background:linear-gradient(145deg,#172538,#111c2a);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;gap:13px;align-items:center;min-width:0;box-shadow:0 8px 24px #00000030}
+.art{width:53px;height:53px;flex-shrink:0;border-radius:16px;background:linear-gradient(145deg,#263f4c,#1b2b3b);display:grid;place-items:center;font-size:22px;color:#b7f36b;font-weight:900}
+.details{min-width:0;flex:1}.details h3{margin:0;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.details p{margin:5px 0;color:var(--muted);font-size:12px}.tag{display:none;font-size:10px;font-weight:750;color:#c7e9a1;background:#263a2d;border-radius:20px;padding:4px 7px}
+.listen{border:0;border-radius:50%;width:43px;height:43px;flex-shrink:0;background:var(--green);color:#15231a;font-size:16px;font-weight:900;cursor:pointer}.listen.web{background:#26364a;color:#e7edf5}
+.proof{margin-top:16px;background:#282719;border:1px solid #544b2d;padding:13px 15px;border-radius:14px;color:#e4d59b;font-size:12px;line-height:1.5}
+.podcast{margin-top:34px;background:linear-gradient(130deg,#1c302c,#1a2939);border:1px solid #304b43;border-radius:22px;padding:22px;display:flex;align-items:center;justify-content:space-between;gap:16px}.podcast h2{font-size:23px;margin:0 0 6px}.podcast p{color:#b6c8bd;font-size:13px;line-height:1.5;margin:0;max-width:570px}.pod-icon{font-size:36px}
+footer{max-width:980px;margin:22px auto 0;padding:0 16px;color:#8291a5;font-size:11px;line-height:1.5}
+.player{position:fixed;bottom:0;left:0;right:0;background:rgba(5,11,20,.97);color:white;padding:11px 15px calc(11px + env(safe-area-inset-bottom));backdrop-filter:blur(15px);z-index:10}
+.player-inner{max-width:980px;margin:auto;display:flex;align-items:center;gap:12px}.player-mark{width:39px;height:39px;border-radius:12px;background:#1d3044;display:grid;place-items:center;color:var(--green)}.playing{flex:1;min-width:0}.playing b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.playing small{font-size:11px;color:#aab8c8}audio{width:min(43vw,350px);height:34px}
+.empty{grid-column:1/-1;background:#121e2d;border:1px dashed #42536a;padding:25px;border-radius:16px;color:var(--muted);text-align:center}
+@media(max-width:600px){header{padding:22px 17px 28px}.hero{padding-top:30px}h1{letter-spacing:-2px}.stats{gap:17px}.provinces{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.section-head h2{font-size:22px}.podcast{align-items:flex-start}.count{display:none}audio{width:38vw}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="brand">◉ RÀDIO LOCAL</div><div class="pill">CATALUNYA · EN DIRECTE</div></div>
+ <div class="hero">
+  <div class="eyebrow">Les veus del territori</div>
+  <h1>La ràdio de casa,<br>tota aquí.</h1>
+  <p>Un espai per descobrir i escoltar les ràdios de proximitat de Catalunya. Tria una província, troba la teva emissora i posa’t al dia.</p>
+  <div class="stats"><div class="stat"><strong>84</strong><span>emissores a la mostra<br>per escoltar i provar</span></div><div class="stat"><strong>4</strong><span>províncies<br>per explorar</span></div><div class="stat"><strong>1</strong><span>sol reproductor<br>per escoltar-les</span></div></div>
+ </div>
+</header>
+<main>
+ <div class="section-head"><div><h2>Explora les emissores</h2><p>Comença triant el teu territori.</p></div></div>
+ <div class="provinces" id="provinces">
+  <button class="prov active" data-prov="Totes">Catalunya<span>Veure totes</span></button>
+  <button class="prov" data-prov="Barcelona">Barcelona<span>Província</span></button>
+  <button class="prov" data-prov="Girona">Girona<span>Província</span></button>
+  <button class="prov" data-prov="Lleida">Lleida<span>Província</span></button>
+  <button class="prov" data-prov="Tarragona">Tarragona<span>Província</span></button>
+ </div>
+ <div class="tools"><input class="search" id="search" placeholder="⌕  Cerca emissora o municipi…" type="search"><div class="count" id="count"></div></div>
+ <div id="embeddedPlayer" style="display:none;background:#111e2d;border:1px solid #29384b;border-radius:18px;padding:12px;margin:0 0 16px">
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:9px;color:#f2f5f8"><strong id="embeddedTitle">Escolta l’emissora</strong><button id="closeEmbedded" style="border:1px solid #42536a;background:#26364a;color:white;border-radius:18px;padding:7px 11px">Tanca</button></div>
+ <iframe id="stationFrame" title="Reproductor de l’emissora" style="width:100%;height:230px;border:0;border-radius:12px;background:white" allow="autoplay; encrypted-media; picture-in-picture"></iframe>
+ <p style="color:#aab8c8;font-size:11px;margin:8px 2px 0">Reproductor oficial dins la pàgina. Si el servidor bloqueja la incrustació, caldrà obtenir el flux directe.</p>
+</div>
+<div class="grid" id="stations"></div>
+ <div class="proof"><b>Nota sobre el catàleg:</b> La XAL és la font que determina quines ràdios són adherides. Les quatre primeres emissores són les que ja has provat i confirmat. Hem ampliat la mostra amb emissores que apareixen en projectes i continguts de La Xarxa (Infopòdcast i programació en xarxa). Les emissores es mostren en un catàleg ampli; el botó només intenta reproduir els fluxos directes disponibles. Aquesta relació és una ampliació basada en participació documentada en projectes de la XAL, no una exportació completa del directori administratiu d'entitats adherides.</div>
+ <section class="podcast"><div><h2>Infopòdcasts i pòdcasts</h2><p>Aquest apartat queda preparat per integrar episodis de La Xarxa al mateix reproductor. No hi ha cap enllaç extern que s’obri automàticament.</p></div><div class="pod-icon">🎧</div></section>
+</main>
+<footer>Projecte privat en proves · Dissenyat per a Safari a iPhone i Mac · Dades institucionals: XAL.</footer>
+<div class="player"><div class="player-inner"><div class="player-mark">♫</div><div class="playing"><b id="now">Tria una emissora</b><small id="state">El directe sonarà aquí, sense sortir de la pàgina.</small></div><audio id="audio" controls preload="none"></audio></div></div>
+<script>
+const stations=[
+{name:"LANOVA Ràdio",city:"Reus",province:"Tarragona",url:"https://broadcast.shoutcheap.com/proxy/dfernand/stream",tested:true},
+{name:"Tarragona Ràdio",city:"Tarragona",province:"Tarragona",url:"https://streaming.enacast.com/tarragona128.mp3",tested:true},
+{name:"EMUN FM",city:"Albesa · Alfarràs · Alguaire · Almenar · Torrefarrera",province:"Lleida",url:"https://streaming.enacast.com/emunfmradioSD.mp3",tested:true},
+{name:"Cugat Mèdia",city:"Sant Cugat del Vallès",province:"Barcelona",url:"https://directe.cugat.cat/directeHQ.mp3",tested:true},
+{name:"Ràdio Celrà",city:"Celrà",province:"Girona",url:"https://streaming.enacast.com/radiocelra128.mp3"},
+{name:"Ràdio Cornellà",city:"Cornellà de Llobregat",province:"Barcelona",url:"https://streaming.enacast.com/radiocornella128.mp3"},
+{name:"Ràdio la Selva",city:"la Selva del Camp",province:"Tarragona",url:"https://streaming.enacast.com/radiolaselva128.mp3"},
+{name:"RàdioSeu",city:"la Seu d'Urgell",province:"Lleida",url:"https://streaming.enacast.com/radiolaseu128.mp3"},
+{name:"Ràdio Pineda",city:"Pineda de Mar",province:"Barcelona",url:"https://streaming.enacast.com/radiopineda128.mp3"},
+{name:"Ràdio Canet",city:"Canet de Mar",province:"Barcelona",url:"https://streaming.enacast.com/radiocanetdemar128.mp3"},
+{name:"Ona Bitlles",city:"Sant Pere de Riudebitlles",province:"Barcelona",url:"https://streaming.enacast.com/onabitlles128.mp3"},
+{name:"Ràdio Puig-reig",city:"Puig-reig",province:"Barcelona",url:"https://streaming.enacast.com/radiopuigreig128.mp3"},
+{name:"Ràdio Marina",city:"Blanes",province:"Girona",url:"https://streaming.enacast.com/radiomarina128.mp3"},
+{name:"Ràdio Rubí",city:"Rubí",province:"Barcelona",url:"https://streaming.enacast.com/radiorubi56.mp3"},
+{name:"Ràdio Sant Quirze",city:"Sant Quirze del Vallès",province:"Barcelona",url:"https://streaming.enacast.com/radiosantquirze56.mp3"},
+{name:"Ràdio Vila",city:"Vila-seca",province:"Tarragona",url:"https://streaming.enacast.com/radiovila128.mp3"},
+{name:"RTV El Vendrell",city:"el Vendrell",province:"Tarragona",url:"https://streaming.enacast.com/rtvelvendrell128.mp3"},
+{name:"Ràdio Cunit",city:"Cunit",province:"Tarragona",url:"https://streaming.enacast.com/radiocunitHD.mp3"},
+{name:"Ràdio Abrera",city:"Abrera",province:"Barcelona",url:"https://streaming.enacast.com/radioabrera128.mp3"},
+{name:"Ràdio Ciutat de Valls",city:"Valls",province:"Tarragona",url:"https://streaming.enacast.com/radiociutatdevallsHD.mp3"},
+{name:"Ràdio Cambrils",city:"Cambrils",province:"Tarragona",url:"https://streaming.enacast.com/radiocambrilsSD.mp3"},
+{name:"Ràdio Sant Boi",city:"Sant Boi de Llobregat",province:"Barcelona",url:"https://streaming.enacast.com/radiosantboi128.mp3"},
+{name:"Ràdio Sant Feliu de Guíxols",city:"Sant Feliu de Guíxols",province:"Girona",url:"https://streaming.enacast.com/radiosantfeliudeguixolsHD.mp3"},
+{name:"Ràdio Sant Hilari",city:"Sant Hilari Sacalm",province:"Girona",url:"https://streaming.enacast.com/radiosanthilariHD.mp3"},
+{name:"Ràdio Vic",city:"Vic",province:"Barcelona",url:"https://streaming.enacast.com/radiovic56.mp3"},
+{name:"Ràdio la Ràpita",city:"la Ràpita",province:"Tarragona",url:"https://streaming.enacast.com/radiorapita128.mp3"},
+{name:"Ràdio Corbera",city:"Corbera de Llobregat",province:"Barcelona",url:"https://streaming.enacast.com/radiocorbera56.mp3"},
+{name:"Ràdio Palau",city:"Palau-solità i Plegamans",province:"Barcelona",url:"https://streaming.enacast.com/radiopalau96.mp3"},
+{name:"Ràdio Pallejà",city:"Pallejà",province:"Barcelona",url:"https://streaming.enacast.com/radiopallejaHD.mp3"},
+{name:"Ràdio Vallromanes",city:"Vallromanes",province:"Barcelona",url:"https://streaming.enacast.com/radiovallromanesHD.mp3"},
+{name:"Llagostera Ràdio",city:"Llagostera",province:"Girona",url:"https://relay.stream.enacast-cloud.com:40248/llagosteraradioHD.mp3"},
+{name:"Imagina Ràdio",city:" les Terres de l'Ebre",province:"Tarragona",url:"https://relay.stream.enacast-cloud.com:40286/imaginaradioHD.mp3"},
+{name:"La Plana Ràdio",city:"Santa Bàrbara",province:"Tarragona",web:"https://laplanaradio.cat/"},
+{name:"Matadepera Ràdio",city:"Matadepera",province:"Barcelona",web:"https://www.matadeperaradio.cat/"},
+{name:"Ràdio Taradell",city:"Taradell",province:"Barcelona",web:"https://www.taradell.cat/radio-taradell-107-7/"},
+{name:"Ràdio Ciutat de Badalona",city:"Badalona",province:"Barcelona",web:"https://radiob.cat/"},
+{name:"Ràdio Salt",city:"Salt",province:"Girona",web:"https://www.radiosalt.cat/"},
+{name:"Altafulla Ràdio",city:"Altafulla",province:"Tarragona",url:"https://enacast.com/altafullaradio/streams/HD"},
+{name:"Premià Mèdia",city:"Premià de Mar",province:"Barcelona",web:"https://premiamedia.cat/"},
+{name:"Canal 20 Ràdio",city:"Olèrdola",province:"Barcelona",url:"https://streaming.enacast.com/canal20SD.mp3"},
+{name:"Domenys Ràdio",city:"Sant Jaume dels Domenys",province:"Tarragona",web:"https://www.laxarxa.cat/infopodcast"},
+{name:"Girona FM",city:"Girona",province:"Girona",web:"https://www.gironafm.cat/"},
+{name:"La Veu de Sant Joan",city:"Sant Joan de les Abadesses",province:"Girona",url:"https://streaming.enacast.com/laveu128.mp3"},
+{name:"L'Espluga FM Ràdio",city:"l'Espluga de Francolí",province:"Tarragona",web:"https://www.laxarxa.cat/infopodcast"},
+{name:"Ràdio Mataró",city:"Mataró",province:"Barcelona",web:"https://www.mataroradio.cat/"},
+{name:"Ona La Torre",city:"Torredembarra",province:"Tarragona",url:"https://liveingesta118.cdnmedia.tv/onalatorrelive/smil:live.smil/master.m3u8"},
+{name:"Ràdio Cardedeu",city:"Cardedeu",province:"Barcelona",web:"https://www.radiocardedeu.cat/"},
+{name:"Ràdio Ciutat Badalona",city:"Badalona",province:"Barcelona",web:"https://radiob.cat/"},
+{name:"Ràdio Ciutat Valls",city:"Valls",province:"Tarragona",web:"https://www.laxarxa.cat/infopodcast"},
+{name:"Ràdio l'Escala",city:"l'Escala",province:"Girona",web:"https://www.radiolescala.cat/"},
+{name:"Ràdio Manlleu",city:"Manlleu",province:"Barcelona",web:"https://www.radiomanlleu.cat/"},
+{name:"Ràdio Mollet",city:"Mollet del Vallès",province:"Barcelona",url:"https://streaming.enacast.com/radiomollet56.mp3"},
+{name:"Ràdio Palamós",city:"Palamós",province:"Girona",web:"https://www.radiopalamos.cat/"},
+{name:"Ràdio Rosselló",city:"Rosselló",province:"Lleida",embed:"https://www.radiorossello.cat/"},
+{name:"Ràdio Sabadell",city:"Sabadell",province:"Barcelona",web:"https://radiosabadell.fm/"},
+{name:"Ràdio Santvi",city:"Sant Vicenç de Montalt",province:"Barcelona",web:"https://www.laxarxa.cat/infopodcast"},
+{name:"Ràdio Silenci",city:"la Garriga",province:"Barcelona",url:"https://streaming.enacast.com/radiosilenci56.mp3"},
+{name:"Ràdio Tordera",city:"Tordera",province:"Barcelona",web:"https://www.radiotordera.cat/"},
+{name:"Ràdio Tremp",city:"Tremp",province:"Lleida",web:"https://www.laxarxa.cat/infopodcast"},
+{name:"Ràdio Vilafranca",city:"Vilafranca del Penedès",province:"Barcelona",web:"https://www.rtvvilafranca.cat/"},
+{name:"UA1 Lleida Ràdio",city:"Lleida",province:"Lleida",web:"https://www.ua1.cat/"},
+{name:"Constantí Ràdio",city:"Constantí",province:"Tarragona",url:"https://streaming.enacast.com/radioconstantiSD.mp3"},
+{name:"elprat.ràdio",city:"el Prat de Llobregat",province:"Barcelona",embed:"https://www.elprat.digital/radioplayer/"},
+{name:"Ràdio Montblanc",city:"Montblanc",province:"Tarragona",url:"https://streaming.enacast.com/radiomontblanc56.mp3"},
+{name:"Ràdio Tortosa",city:"Tortosa",province:"Tarragona",web:"https://www.laxarxa.cat/infopodcast"},
+{name:"Solsona FM",city:"Solsona",province:"Lleida",web:"https://www.solsonafm.cat/"},
+{name:"Ràdio Tàrrega",city:"Tàrrega",province:"Lleida",web:"https://www.radiotarrega.cat/"},
+{name:"Ràdio Sallent",city:"Sallent",province:"Barcelona",web:"https://www.laxarxa.cat/infopodcast"},
+{name:"Ràdio Sant Esteve",city:"Sant Esteve Sesrovires",province:"Barcelona",web:"https://www.laxarxa.cat/infopodcast"},
+{name:"Ràdio Sant Fruitós",city:"Sant Fruitós de Bages",province:"Barcelona",web:"https://www.laxarxa.cat/infopodcast"},
+{name:"Ràdio Sant Sadurní",city:"Sant Sadurní d'Anoia",province:"Barcelona",web:"https://www.laxarxa.cat/infopodcast"},
+{name:"Bellvei Ràdio",city:"Bellvei",province:"Tarragona",web:"https://www.laxarxa.cat/infopodcast"},
+{name:"BXC Ràdio",city:"Barcelona",province:"Barcelona",web:"https://www.laxarxa.cat/infopodcast"},
+{name:"Ona Codinenca",city:"Sant Feliu de Codines",province:"Barcelona",web:"https://www.laxarxa.cat/infopodcast"},
+{name:"Ràdio Delta",city:"Deltebre",province:"Tarragona",web:"https://www.laxarxa.cat/infopodcast"},
+{name:"Ràdio Palafolls",city:"Palafolls",province:"Barcelona",web:"https://www.laxarxa.cat/infopodcast"},
+{name:"Ràdio 010",city:"Barcelona",province:"Barcelona",web:"https://www.laxarxa.cat/infopodcast"},
+{name:"El 9 FM",city:"Vic · Osona",province:"Barcelona",url:"http://radio.el9fm.cat:8000/stream",web:"https://el9nou.cat/el9fm/"},
+{name:"Ràdio Voltregà",city:"Sant Hipòlit de Voltregà",province:"Barcelona",url:"https://streaming.radiovoltrega.com/HD"},
+{name:"Ràdio Silenci",city:"la Garriga",province:"Barcelona",url:"https://streaming.enacast.com/radiosilenci128.mp3"},
+{name:"RAP 107",city:"Parets del Vallès",province:"Barcelona",url:"https://streaming.enacast.com/rap56.mp3"},
+{name:"Ràdio Pista",city:"els Hostalets de Balenyà",province:"Barcelona",url:"https://streaming.enacast.com/radiopista128.mp3"}
+]
+let selected="Totes";
+const audio=document.getElementById("audio");
+function draw(){
+ const q=document.getElementById("search").value.toLocaleLowerCase("ca");
+ const found=stations.filter(s=>(selected==="Totes"||s.province===selected)&&(s.name+" "+s.city).toLocaleLowerCase("ca").includes(q));
+ document.getElementById("count").textContent=found.length+" emissores a la mostra";
+ const root=document.getElementById("stations");root.innerHTML="";
+ if(!found.length){root.innerHTML='<div class="empty">Encara no hi ha emissores en aquest filtre. El catàleg s’ampliarà a partir del directori oficial de la XAL.</div>';return}
+ found.forEach(s=>{
+  const card=document.createElement("article");card.className="station";
+  const art=document.createElement("div");art.className="art";art.textContent=s.name.slice(0,1);
+  const details=document.createElement("div");details.className="details";
+  const h=document.createElement("h3");h.textContent=s.name;
+  const p=document.createElement("p");p.textContent=s.city+" · "+s.province;
+  const tag=document.createElement("span");tag.className="tag";tag.textContent=s.tested?"PROVAT PER TU":(s.url?"FLUX DIRECTE · CAL PROVAR":(s.web==="https://www.laxarxa.cat/infopodcast"?"CONTINGUTS XAL":"WEB OFICIAL"));
+  details.append(h,p);
+  const btn=document.createElement("button");btn.className="listen"+(s.url?"":" web");btn.textContent=s.url?"▶":"↗";btn.setAttribute("aria-label","Escolta "+s.name);
+  btn.onclick=async()=>{if(!s.url){document.getElementById("now").textContent=s.name;document.getElementById("state").textContent="Aquest directe encara no té un flux d’àudio integrat.";return;}document.getElementById("now").textContent=s.name;audio.pause();audio.removeAttribute("src");audio.load();audio.src=s.url;audio.load();document.getElementById("state").textContent="Connectant…";try{await audio.play();document.getElementById("state").textContent="En directe";}catch(e){document.getElementById("state").textContent="No s’ha pogut iniciar aquest flux. Prova’n un altre.";}};
+  card.append(art,details,btn);root.append(card);
+ });
+}
+document.querySelectorAll(".prov").forEach(b=>b.onclick=()=>{selected=b.dataset.prov;document.querySelectorAll(".prov").forEach(x=>x.classList.toggle("active",x===b));draw()});
+document.getElementById("search").addEventListener("input",draw);document.getElementById("closeEmbedded").onclick=()=>{document.getElementById("embeddedPlayer").style.display="none";document.getElementById("stationFrame").src="about:blank";};
+audio.addEventListener("playing",()=>document.getElementById("state").textContent="En directe");
+audio.addEventListener("error",()=>document.getElementById("state").textContent="No s’ha pogut connectar amb aquest flux.");
+draw();
+</script>
+</body></html>
